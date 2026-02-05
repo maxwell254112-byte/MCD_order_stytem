@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#f5f5f5"/>
+    <!-- Plate -->
+    <ellipse cx="150" cy="120" rx="70" ry="25" fill="#e2e8f0"/>
+    <!-- Pie Crust -->
+    <ellipse cx="150" cy="110" rx="50" ry="20" fill="#e6bc50"/>
+    <ellipse cx="150" cy="110" rx="50" ry="20" fill="#d4a849" opacity="0.6"/>
+    <!-- Apple Filling -->
+    <circle cx="135" cy="105" r="8" fill="#ff6b35"/>
+    <circle cx="150" cy="100" r="10" fill="#ff6b35"/>
+    <circle cx="165" cy="105" r="7" fill="#ff6b35"/>
+    <circle cx="145" cy="115" r="6" fill="#ff6b35"/>
+    <circle cx="155" cy="115" r="7" fill="#ff6b35"/>
+    <!-- Crust Details -->
+    <path d="M 110 110 Q 130 95 150 100 Q 170 95 190 110" stroke="#d4a849" stroke-width="2" fill="none"/>
+    <text x="150" y="170" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Apple Pie</text>
+</svg>

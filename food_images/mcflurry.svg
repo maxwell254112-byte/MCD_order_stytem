@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#f5f5f5"/>
+    <!-- Cup -->
+    <path d="M 120 70 L 180 70 L 190 140 L 110 140 Z" fill="#dbeafe"/>
+    <!-- Ice Cream -->
+    <path d="M 125 80 L 175 80 L 183 130 L 117 130 Z" fill="#f0f9ff"/>
+    <path d="M 125 80 L 175 80 L 183 130 L 117 130 Z" fill="#e0f2fe" opacity="0.7"/>
+    <!-- M&Ms -->
+    <circle cx="140" cy="100" r="5" fill="#ef4444"/>
+    <circle cx="160" cy="105" r="4" fill="#f59e0b"/>
+    <circle cx="150" cy="115" r="5" fill="#10b981"/>
+    <circle cx="135" cy="110" r="4" fill="#8b5cf6"/>
+    <circle cx="165" cy="118" r="3" fill="#ec4899"/>
+    <!-- Lid -->
+    <ellipse cx="150" cy="70" rx="35" ry="6" fill="#64748b"/>
+    <text x="150" y="170" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">McFlurry</text>
+</svg>

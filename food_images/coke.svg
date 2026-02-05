@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#f5f5f5"/>
+    <!-- Cup -->
+    <path d="M 120 60 L 180 60 L 190 130 L 110 130 Z" fill="#1e40af"/>
+    <path d="M 120 60 L 180 60 L 190 130 L 110 130 Z" fill="#1d4ed8" opacity="0.7"/>
+    <!-- Liquid -->
+    <path d="M 125 70 L 175 70 L 183 120 L 117 120 Z" fill="#93c5fd"/>
+    <!-- Bubbles -->
+    <circle cx="140" cy="90" r="3" fill="#bfdbfe"/>
+    <circle cx="160" cy="95" r="2" fill="#bfdbfe"/>
+    <circle cx="150" cy="105" r="2" fill="#bfdbfe"/>
+    <!-- Lid -->
+    <ellipse cx="150" cy="60" rx="40" ry="8" fill="#64748b"/>
+    <!-- Straw -->
+    <rect x="175" y="40" width="4" height="25" rx="2" fill="#f1f5f9" transform="rotate(15 177 52)"/>
+    <text x="150" y="170" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Coca Cola</text>
+</svg>

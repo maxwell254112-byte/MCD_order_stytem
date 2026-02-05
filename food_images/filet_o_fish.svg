@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="300" height="200" xmlns="http://www.w3.org/2000/svg">
+    <rect width="300" height="200" fill="#f5f5f5"/>
+    <!-- Bun Top -->
+    <ellipse cx="150" cy="65" rx="80" ry="20" fill="#e6bc50"/>
+    <!-- Tartar Sauce -->
+    <path d="M 110 85 Q 130 75 150 80 Q 170 75 190 85 L 190 95 Q 170 90 150 95 Q 130 90 110 95 Z" fill="#f8fafc"/>
+    <circle cx="130" cy="90" r="2" fill="#94a3b8"/>
+    <circle cx="160" cy="88" r="1.5" fill="#94a3b8"/>
+    <!-- Fish Patty -->
+    <ellipse cx="150" cy="105" rx="75" ry="15" fill="#f0c060"/>
+    <ellipse cx="150" cy="105" rx="75" ry="15" fill="#e0b050" opacity="0.6"/>
+    <!-- Bun Bottom -->
+    <ellipse cx="150" cy="125" rx="80" ry="20" fill="#e6bc50"/>
+    <text x="150" y="170" font-family="Arial" font-size="16" font-weight="bold" fill="#333" text-anchor="middle">Filet-O-Fish</text>
+</svg>
