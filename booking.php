@@ -72,6 +72,8 @@ $user_bookings = $stmt->fetchAll();
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>McDonald's - Table Booking</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -94,7 +96,13 @@ $user_bookings = $stmt->fetchAll();
         <h2>Table Booking</h2>
         
         <?php if (isset($success)): ?>
-            <div class="success"><?php echo $success; ?></div>
+            <div class="success" style="padding: 15px; background-color: #efe; border: 1px solid #9f9; border-radius: 4px; margin-bottom: 15px;">
+                <strong>✓ <?php echo $success; ?></strong>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <a href="booking.php" class="btn-primary" style="padding: 10px 20px; text-decoration: none; display: inline-block;">View My Bookings</a>
+                    <a href="order.php" class="btn-primary" style="padding: 10px 20px; text-decoration: none; display: inline-block; background-color: #28a745;">Order Food Now</a>
+                </div>
+            </div>
         <?php endif; ?>
         
         <?php if (isset($error)): ?>
@@ -145,6 +153,7 @@ $user_bookings = $stmt->fetchAll();
             
             <div class="my-bookings-section">
                 <h3>My Bookings</h3>
+                <p style="color: #666; margin-bottom: 15px;">Once you book a table, <a href="order.php" style="color: #d32f2f; font-weight: bold;">order food here</a> to have it ready when you arrive!</p>
                 <?php if (empty($user_bookings)): ?>
                     <p class="empty-cart">You have no bookings yet.</p>
                 <?php else: ?>

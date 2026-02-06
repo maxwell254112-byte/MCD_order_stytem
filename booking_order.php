@@ -93,6 +93,7 @@ $user_bookings = $stmt->fetchAll();
                 <span>Welcome, <?php echo $_SESSION['username']; ?>!</span>
                 <a href="index.php" class="btn-secondary">Home</a>
                 <a href="order.php" class="btn-secondary">Order Only</a>
+                <a href="order_history.php" class="btn-secondary">Order History</a>
                 <a href="logout.php" class="btn-secondary">Logout</a>
             </div>
         </div>
@@ -342,6 +343,7 @@ $user_bookings = $stmt->fetchAll();
                 <span>Welcome, <?php echo $_SESSION['username']; ?>!</span>
                 <a href="index.php" class="btn-secondary">Home</a>
                 <a href="order.php" class="btn-secondary">Order Only</a>
+                <a href="order_history.php" class="btn-secondary">Order History</a>
                 <a href="logout.php" class="btn-secondary">Logout</a>
             </div>
         </div>

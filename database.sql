@@ -20,7 +20,10 @@ CREATE TABLE menu_items (
 
 CREATE TABLE orders (
     id INT AUTO_INCREMENT PRIMARY KEY,
-    user_id INT NOT NULL,
+    user_id INT,
+    guest_token VARCHAR(64),
+    guest_name VARCHAR(150),
+    guest_email VARCHAR(200),
     total_amount DECIMAL(10,2) NOT NULL,
     status ENUM('pending', 'confirmed', 'completed', 'cancelled') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,

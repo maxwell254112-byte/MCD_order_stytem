@@ -31,6 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>McDonald's - Register</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -43,7 +45,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
             
             <?php if (isset($error)): ?>
-                <div class="error"><?php echo $error; ?></div>
+                <div class="error" style="padding: 12px; background-color: #fee; border: 1px solid #f99; border-radius: 4px; margin-bottom: 15px;">
+                    <strong>❌ <?php echo $error; ?></strong>
+                </div>
+            <?php endif; ?>
+            
+            <?php if (isset($_GET['registered'])): ?>
+                <div class="success" style="padding: 12px; background-color: #efe; border: 1px solid #9f9; border-radius: 4px; margin-bottom: 15px;">
+                    <strong>✓ Account created successfully! You can now login with your credentials.</strong>
+                </div>
             <?php endif; ?>
             
             <form method="POST">

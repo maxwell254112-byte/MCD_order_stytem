@@ -11,6 +11,8 @@ $menu_preview = $stmt->fetchAll();
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>McDonald's Malaysia</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -27,6 +29,7 @@ $menu_preview = $stmt->fetchAll();
                 <a href="order.php" class="nav-link">Order Online</a>
                 <?php if (isset($_SESSION['user_id'])): ?>
                     <a href="booking.php" class="nav-link">Book Table</a>
+                    <a href="order_history.php" class="nav-link">Order History</a>
                     <span class="user-welcome">Hi, <?php echo $_SESSION['username']; ?>!</span>
                     <a href="logout.php" class="btn btn-outline">Logout</a>
                 <?php else: ?>
@@ -54,9 +57,10 @@ $menu_preview = $stmt->fetchAll();
     <section id="menu" class="menu-section">
         <div class="container">
             <h2>Featured Items</h2>
+            <p style="text-align: center; color: #666; margin-bottom: 20px;">👤 Want to order? <strong>No account needed!</strong> Just click "Order Now" above to get started.</p>
             <div class="menu-grid">
                 <?php foreach ($menu_preview as $item): ?>
-                    <div class="menu-card">
+                        <a href="order.php?item=<?php echo $item['id']; ?>" class="menu-card">
                         <div class="menu-image">
                             <img src="food_images/<?php echo $item['image_url']; ?>" alt="<?php echo $item['name']; ?>">
                         </div>
@@ -65,7 +69,7 @@ $menu_preview = $stmt->fetchAll();
                             <p><?php echo $item['description']; ?></p>
                             <div class="menu-price">RM <?php echo number_format($item['price'], 2); ?></div>
                         </div>
-                    </div>
+                    </a>
                 <?php endforeach; ?>
             </div>
             <div class="text-center">
@@ -114,6 +118,7 @@ $menu_preview = $stmt->fetchAll();
                     <a href="index.php">Home</a>
                     <a href="order.php">Order Online</a>
                     <a href="booking.php">Table Booking</a>
+                    <a href="order_history.php">Order History</a>
                     <a href="login.php">Login</a>
                 </div>
             </div>

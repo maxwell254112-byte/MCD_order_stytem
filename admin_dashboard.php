@@ -21,10 +21,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['a
     }
 }
 
-// Get all orders with order items
-$stmt = $pdo->prepare("SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id = u.id ORDER BY o.created_at DESC");
+// Get all orders with order items (including guest orders)
+$stmt = $pdo->prepare("SELECT o.*, COALESCE(u.username, 'Guest') as username FROM orders o LEFT JOIN users u ON o.user_id = u.id ORDER BY o.created_at DESC");
 $stmt->execute();
 $orders = $stmt->fetchAll();
+
+// Get guest orders separately for quick admin access
+$guest_orders = [];
+if (isset($_GET['guest_token']) && !empty($_GET['guest_token'])) {
+    $token = $_GET['guest_token'];
+    $stmt = $pdo->prepare("SELECT * FROM orders WHERE guest_token = ? ORDER BY created_at DESC");
+    $stmt->execute([$token]);
+    $guest_orders = $stmt->fetchAll();
+} else {
+    $stmt = $pdo->prepare("SELECT * FROM orders WHERE user_id IS NULL ORDER BY created_at DESC LIMIT 30");
+    $stmt->execute();
+    $guest_orders = $stmt->fetchAll();
+}
 
 // Get order items for each order
 $order_items = [];
@@ -38,6 +51,14 @@ foreach ($orders as $order) {
 $stmt = $pdo->prepare("SELECT b.*, u.username, t.table_number, t.capacity FROM bookings b JOIN users u ON b.user_id = u.id JOIN tables t ON b.table_id = t.id ORDER BY b.booking_date DESC, b.booking_time DESC");
 $stmt->execute();
 $bookings = $stmt->fetchAll();
+
+// Get food orders for each booking user
+$booking_orders = [];
+foreach ($bookings as $booking) {
+    $stmt = $pdo->prepare("SELECT o.*, u.username FROM orders o JOIN users u ON o.user_id = u.id WHERE o.user_id = ? AND o.created_at >= DATE_SUB(NOW(), INTERVAL 7 DAY) ORDER BY o.created_at DESC LIMIT 5");
+    $stmt->execute([$booking['user_id']]);
+    $booking_orders[$booking['id']] = $stmt->fetchAll();
+}
 
 // Get order statistics
 $stmt = $pdo->prepare("SELECT COUNT(*) as total_orders, SUM(total_amount) as total_revenue FROM orders");
@@ -56,6 +77,8 @@ $booking_stats = $stmt->fetch();
 <!DOCTYPE html>
 <html>
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - McDonald's</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -116,6 +139,9 @@ $booking_stats = $stmt->fetch();
                                 <div>
                                     <strong>Order #<?php echo $order['id']; ?></strong>
                                     <span class="status-badge status-<?php echo $order['status']; ?>"><?php echo ucfirst($order['status']); ?></span>
+                                    <?php if ($order['user_id'] === null): ?>
+                                        <span style="background-color: #ff9800; color: white; padding: 4px 8px; border-radius: 3px; font-size: 0.8em; margin-left: 8px;">👤 GUEST</span>
+                                    <?php endif; ?>
                                 </div>
                                 <div>
                                     <strong>Customer:</strong> <?php echo $order['username']; ?>
@@ -179,39 +205,97 @@ $booking_stats = $stmt->fetch();
 
         <!-- Bookings Section -->
         <div class="admin-section">
-            <h3>Table Bookings</h3>
+            <h3>Table Bookings with Orders Status</h3>
             <?php if (empty($bookings)): ?>
                 <p class="empty-cart">No bookings yet</p>
             <?php else: ?>
-                <div class="admin-table-container">
-                    <table class="admin-table">
-                        <thead>
-                            <tr>
-                                <th>Booking ID</th>
-                                <th>Customer</th>
-                                <th>Table</th>
-                                <th>Capacity</th>
-                                <th>Date & Time</th>
-                                <th>Party Size</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <?php foreach ($bookings as $booking): ?>
-                                <tr>
-                                    <td>#<?php echo $booking['id']; ?></td>
-                                    <td><?php echo $booking['username']; ?></td>
-                                    <td><?php echo $booking['table_number']; ?></td>
-                                    <td><?php echo $booking['capacity']; ?> seats</td>
-                                    <td><?php echo date('M j, Y', strtotime($booking['booking_date'])); ?><br>
-                                        <?php echo date('g:i A', strtotime($booking['booking_time'])); ?></td>
-                                    <td><?php echo $booking['party_size']; ?> people</td>
-                                    <td><span class="status-badge status-<?php echo $booking['status']; ?>"><?php echo ucfirst($booking['status']); ?></span></td>
-                                </tr>
-                            <?php endforeach; ?>
-                        </tbody>
-                    </table>
+                <div class="admin-bookings-list">
+                    <?php foreach ($bookings as $booking): 
+                        $has_orders = !empty($booking_orders[$booking['id']]);
+                    ?>
+                        <div class="booking-card" style="border: 2px solid <?php echo $has_orders ? '#4CAF50' : '#ddd'; ?>; padding: 15px; margin-bottom: 15px; border-radius: 6px;">
+                            <div class="booking-header" style="display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px;">
+                                <div>
+                                    <strong style="font-size: 1.1em;">Booking #<?php echo $booking['id']; ?> - Table <?php echo $booking['table_number']; ?></strong>
+                                    <div style="color: #666; font-size: 0.9em; margin-top: 5px;">
+                                        <strong>Customer:</strong> <?php echo $booking['username']; ?> | 
+                                        <strong>Party Size:</strong> <?php echo $booking['party_size']; ?> people (Table: <?php echo $booking['capacity']; ?> seats)
+                                    </div>
+                                    <div style="color: #666; font-size: 0.9em; margin-top: 5px;">
+                                        <strong>Date & Time:</strong> <?php echo date('M j, Y g:i A', strtotime($booking['booking_date'] . ' ' . $booking['booking_time'])); ?>
+                                    </div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span class="status-badge status-<?php echo $booking['status']; ?>" style="margin-bottom: 10px; display: block;"><?php echo ucfirst($booking['status']); ?></span>
+                                    <?php if ($has_orders): ?>
+                                        <span style="background-color: #4CAF50; color: white; padding: 5px 10px; border-radius: 4px; display: block; font-weight: bold;">✓ HAS ORDERS</span>
+                                    <?php else: ?>
+                                        <span style="background-color: #ff9800; color: white; padding: 5px 10px; border-radius: 4px; display: block; font-size: 0.85em;">No Orders Yet</span>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+                            
+                            <?php if ($has_orders): ?>
+                                <div style="background-color: #f9f9f9; padding: 12px; border-radius: 4px; margin-top: 10px;">
+                                    <h4 style="margin: 0 0 10px 0; color: #4CAF50;">📦 Food Orders for This Table:</h4>
+                                    <?php foreach ($booking_orders[$booking['id']] as $order): ?>
+                                        <div style="background-color: white; padding: 10px; margin-bottom: 10px; border-left: 4px solid #4CAF50; border-radius: 2px;">
+                                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                                <strong>Order #<?php echo $order['id']; ?></strong>
+                                                <span class="status-badge status-<?php echo $order['status']; ?>"><?php echo ucfirst($order['status']); ?></span>
+                                            </div>
+                                            <div style="font-size: 0.9em; color: #666;">
+                                                <strong>Total:</strong> RM <?php echo number_format($order['total_amount'], 2); ?> | 
+                                                <strong>Placed:</strong> <?php echo date('M j, Y g:i A', strtotime($order['created_at'])); ?>
+                                            </div>
+                                        </div>
+                                    <?php endforeach; ?>
+                                </div>
+                            <?php endif; ?>
+                        </div>
+                    <?php endforeach; ?>
                 </div>
+            <?php endif; ?>
+        </div>
+
+        <!-- Guest Orders Section -->
+        <div class="admin-section">
+            <h3>Guest Orders</h3>
+            <form method="GET" style="margin-bottom:12px;">
+                <label style="font-weight:normal;">Search by guest token:</label>
+                <input type="text" name="guest_token" value="<?php echo isset($_GET['guest_token']) ? htmlspecialchars($_GET['guest_token']) : ''; ?>" style="margin-left:8px;padding:6px;">
+                <button class="btn-primary" style="margin-left:6px;">Search</button>
+                <a href="admin_dashboard.php" class="btn-secondary" style="margin-left:6px;">Show Recent</a>
+            </form>
+            <?php if (empty($guest_orders)): ?>
+                <p class="empty-cart">No guest orders found.</p>
+            <?php else: ?>
+                <?php foreach ($guest_orders as $g): ?>
+                    <div class="order-card" style="border-left:4px solid #ff9800; margin-bottom:10px;">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <div>
+                                <strong>Order #<?php echo $g['id']; ?></strong>
+                                <div style="font-size:0.9em;color:#666;">Placed: <?php echo date('M j, Y g:i A', strtotime($g['created_at'])); ?></div>
+                            </div>
+                            <div style="text-align:right;">
+                                <div style="font-weight:bold;">RM <?php echo number_format($g['total_amount'],2); ?></div>
+                                <div style="margin-top:6px;"><span style="background:#ff9800;color:#fff;padding:4px 8px;border-radius:4px;">GUEST</span></div>
+                            </div>
+                        </div>
+                        <div style="margin-top:8px;">
+                            <?php
+                            $stmt = $pdo->prepare("SELECT oi.*, mi.name FROM order_items oi JOIN menu_items mi ON oi.menu_item_id = mi.id WHERE oi.order_id = ?");
+                            $stmt->execute([$g['id']]);
+                            $items = $stmt->fetchAll();
+                            ?>
+                            <ul>
+                                <?php foreach ($items as $it): ?>
+                                    <li><?php echo htmlspecialchars($it['name']); ?> x <?php echo (int)$it['quantity']; ?> — RM <?php echo number_format($it['price']*$it['quantity'],2); ?></li>
+                                <?php endforeach; ?>
+                            </ul>
+                        </div>
+                    </div>
+                <?php endforeach; ?>
             <?php endif; ?>
         </div>
     </div>

@@ -1175,3 +1175,251 @@ h2 {
         gap: 10px;
     }
 }
+
+/* Enhanced Mobile Responsiveness for Phones */
+@media (max-width: 480px) {
+    .container {
+        padding: 0 10px;
+    }
+    
+    /* Header Mobile */
+    header {
+        padding: 10px 0;
+    }
+    
+    header .container {
+        flex-direction: column;
+        gap: 8px;
+    }
+    
+    .logo h1 {
+        font-size: 22px;
+    }
+    
+    .user-info {
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        font-size: 13px;
+    }
+    
+    .user-info a {
+        padding: 6px 10px;
+        font-size: 12px;
+    }
+    
+    .user-info span {
+        font-size: 13px;
+    }
+    
+    /* Buttons Mobile */
+    .btn-primary, .btn-secondary, .btn-add {
+        padding: 10px 15px;
+        font-size: 14px;
+        border-radius: 15px;
+        min-height: 44px;
+    }
+    
+    .btn-primary:hover, .btn-secondary:hover, .btn-add:hover {
+        transform: none;
+    }
+    
+    /* Hero Section Mobile */
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+    
+    .hero-actions {
+        flex-direction: column;
+        width: 100%;
+        gap: 10px;
+    }
+    
+    .hero-actions .btn {
+        width: 100%;
+    }
+    
+    /* Menu Grid Mobile */
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    
+    .menu-card {
+        padding: 10px;
+    }
+    
+    .menu-image img {
+        height: 150px;
+        object-fit: cover;
+    }
+    
+    /* Services Grid Mobile */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .service-card {
+        padding: 12px;
+    }
+    
+    /* Order Section Mobile */
+    .order-container {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    
+    .menu-section,
+    .cart-section {
+        width: 100%;
+    }
+    
+    .items-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .menu-item {
+        padding: 10px;
+    }
+    
+    /* Cart Mobile */
+    .cart-items-list {
+        max-height: 300px;
+        overflow-y: auto;
+    }
+    
+    .cart-item {
+        padding: 10px;
+        gap: 5px;
+        font-size: 13px;
+    }
+    
+    .cart-item input {
+        width: 35px;
+        padding: 4px;
+        font-size: 14px;
+    }
+    
+    .cart-item button {
+        padding: 4px 8px;
+        font-size: 12px;
+    }
+    
+    /* Tables Mobile */
+    .items-table {
+        font-size: 12px;
+        display: block;
+        overflow-x: auto;
+    }
+    
+    .items-table th,
+    .items-table td {
+        padding: 6px;
+    }
+    
+    /* Login/Register Mobile */
+    .login-form {
+        padding: 15px 12px;
+        max-width: 100%;
+    }
+    
+    .input-group {
+        margin-bottom: 12px;
+    }
+    
+    .input-group input,
+    .input-group select,
+    .input-group textarea {
+        padding: 12px;
+        font-size: 16px;
+    }
+    
+    /* Booking Mobile */
+    .booking-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .booking-form-section,
+    .my-bookings-section {
+        width: 100%;
+    }
+    
+    .form-group label {
+        font-size: 13px;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 10px;
+        font-size: 16px;
+        width: 100%;
+    }
+    
+    /* Order History Mobile */
+    .order-card {
+        margin-bottom: 12px;
+        padding: 12px;
+        border-radius: 6px;
+    }
+    
+    /* Admin Mobile */
+    .admin-container {
+        padding: 10px;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .stat-card {
+        padding: 12px;
+    }
+    
+    .stat-number {
+        font-size: 1.5rem;
+    }
+    
+    .admin-orders-list {
+        gap: 10px;
+    }
+    
+    .order-card {
+        padding: 10px;
+    }
+    
+    /* Footer Mobile */
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+    
+    .footer-links a {
+        display: block;
+        padding: 5px 0;
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+    h2 {
+        font-size: 1.5rem;
+    }
+    
+    h3 {
+        font-size: 1.2rem;
+    }
+    
+    h4 {
+        font-size: 1rem;
+    }
+}
